@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Store Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="icons.css">
+</head>
+<body class="store-page theme-store">
+
+  <!-- Floating herbal and syrup icons (background) -->
+  <div class="bg-icons" aria-hidden="true">
+    <span style="left: 4%;  top: 20%; --s: 46px; --r: -20deg; --d: 7s">🍯</span>
+    <span style="left: 90%; top: 18%; --s: 44px; --r: 18deg;  --d: 8s">🧴</span>
+    <span style="left: 12%; top: 72%; --s: 44px; --r: 10deg;  --d: 6s">🌿</span>
+    <span style="left: 84%; top: 62%; --s: 42px; --r: -14deg; --d: 9s">🍊</span>
+    <span style="left: 46%; top: 10%; --s: 36px; --r: 22deg;  --d: 7s">🍋</span>
+    <span style="left: 60%; top: 88%; --s: 38px; --r: -8deg;  --d: 8s">🌼</span>
+    <span style="left: 92%; top: 92%; --s: 34px; --r: 6deg;   --d: 10s">🫧</span>
+    <span style="left: 26%; top: 42%; --s: 34px; --r: 30deg;  --d: 7s">🍓</span>
+  </div>
+
+  <header class="store-header">
+    <div class="brand-title">💊 Medical Store</div>
+    <a class="logout" href="login.html">Logout</a>
+  </header>
+
+  <main class="store">
+    <section class="hero">
+      <div>
+        <h2>Welcome back, adminadmin 👋</h2>
+        <p>Here's what's available in the pharmacy today.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>14</strong><span>Products</span></div>
+        <div class="stat"><strong>8</strong><span>Medicines</span></div>
+        <div class="stat"><strong>6</strong><span>Cough syrups</span></div>
+      </div>
+    </section>
+
+    <h3 class="section-title">💊 Medicines <small>8 items</small></h3>
+
+    <div class="grid">
+      <article class="product pink">
+        <div class="icon">💊</div>
+        <h3>Paracetamol 500 mg</h3>
+        <p>Relief from fever and mild pain. Strip of 10 tablets.</p>
+        <div class="row"><span class="price">₹25</span><span class="badge">Pain relief</span></div>
+      </article>
+
+      <article class="product blue">
+        <div class="icon">🧪</div>
+        <h3>Amoxicillin 250 mg</h3>
+        <p>Antibiotic capsules for bacterial infections. Strip of 10.</p>
+        <div class="row"><span class="price">₹120</span><span class="badge">Antibiotic</span></div>
+      </article>
+
+      <article class="product green">
+        <div class="icon">🍊</div>
+        <h3>Vitamin C 500 mg</h3>
+        <p>Supports immunity and daily wellness. Bottle of 30 tablets.</p>
+        <div class="row"><span class="price">₹90</span><span class="badge">Supplement</span></div>
+      </article>
+
+      <article class="product orange">
+        <div class="icon">🩹</div>
+        <h3>Ibuprofen 400 mg</h3>
+        <p>Reduces pain and inflammation. Strip of 10 tablets.</p>
+        <div class="row"><span class="price">₹45</span><span class="badge">Anti-inflammatory</span></div>
+      </article>
+
+      <article class="product teal">
+        <div class="icon">🌼</div>
+        <h3>Cetirizine 10 mg</h3>
+        <p>Relief from allergies, sneezing and itchy eyes. Strip of 10.</p>
+        <div class="row"><span class="price">₹30</span><span class="badge">Allergy</span></div>
+      </article>
+
+      <article class="product purple">
+        <div class="icon">🫧</div>
+        <h3>Omeprazole 20 mg</h3>
+        <p>Helps with acidity and heartburn. Strip of 14 capsules.</p>
+        <div class="row"><span class="price">₹85</span><span class="badge">Acidity</span></div>
+      </article>
+
+      <article class="product indigo">
+        <div class="icon">🩸</div>
+        <h3>Metformin 500 mg</h3>
+        <p>Helps control blood sugar levels. Strip of 15 tablets.</p>
+        <div class="row"><span class="price">₹60</span><span class="badge">Diabetes care</span></div>
+      </article>
+
+      <article class="product yellow">
+        <div class="icon">🌈</div>
+        <h3>Multivitamin Tablets</h3>
+        <p>Daily nutrition for energy and overall wellness. Bottle of 30.</p>
+        <div class="row"><span class="price">₹150</span><span class="badge">Wellness</span></div>
+      </article>
+    </div>
+
+    <h3 class="section-title">🧴 Cough Syrups <small>6 items</small></h3>
+
+    <div class="grid">
+      <article class="product yellow">
+        <div class="icon">🍯</div>
+        <h3>Herbal Honey Cough Syrup</h3>
+        <p>Soothes throat irritation with natural honey. 100 ml bottle.</p>
+        <div class="row"><span class="price">₹75</span><span class="badge">Herbal</span></div>
+      </article>
+
+      <article class="product pink">
+        <div class="icon">🧴</div>
+        <h3>Dry Cough Syrup</h3>
+        <p>Calms persistent dry, tickly coughs. 100 ml bottle.</p>
+        <div class="row"><span class="price">₹65</span><span class="badge">Dry cough</span></div>
+      </article>
+
+      <article class="product blue">
+        <div class="icon">💧</div>
+        <h3>Wet Cough Expectorant</h3>
+        <p>Loosens mucus and clears chest congestion. 100 ml bottle.</p>
+        <div class="row"><span class="price">₹80</span><span class="badge">Wet cough</span></div>
+      </article>
+
+      <article class="product green">
+        <div class="icon">🍓</div>
+        <h3>Kids Cough Syrup</h3>
+        <p>Mixed fruit flavour, gentle for children. 60 ml bottle.</p>
+        <div class="row"><span class="price">₹55</span><span class="badge">Kids</span></div>
+      </article>
+
+      <article class="product teal">
+        <div class="icon">🌿</div>
+        <h3>Tulsi Cough Syrup</h3>
+        <p>Ayurvedic blend with tulsi and ginger. 200 ml bottle.</p>
+        <div class="row"><span class="price">₹120</span><span class="badge">Ayurvedic</span></div>
+      </article>
+
+      <article class="product orange">
+        <div class="icon">🍋</div>
+        <h3>Sugar-free Cough Syrup</h3>
+        <p>Lemon-flavoured, suitable for diabetic patients. 100 ml.</p>
+        <div class="row"><span class="price">₹95</span><span class="badge">Sugar-free</span></div>
+      </article>
+    </div>
+
+    <footer>© Medical Store · Your health, our priority 💚</footer>
+  </main>
+
+</body>
+</html>

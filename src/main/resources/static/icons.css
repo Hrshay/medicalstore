@@ -1,0 +1,34 @@
+/* ============ Floating medicine icons (background on every page) ============ */
+
+/* Turn off the old corner pattern */
+body::before { display: none; }
+
+.bg-icons {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-icons span {
+  position: absolute;
+  font-size: var(--s, 40px);
+  opacity: 0.22;
+  transform: rotate(var(--r, 0deg));
+  animation: bgFloat var(--d, 7s) ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.12));
+}
+
+@keyframes bgFloat {
+  from { transform: translateY(0) rotate(var(--r, 0deg)); }
+  to   { transform: translateY(-20px) rotate(calc(var(--r, 0deg) + 10deg)); }
+}
+
+/* Keep the page content above the icons.
+   The voice button is deliberately NOT listed here: it must stay fixed
+   in its corner, otherwise it takes up space in the page and pushes
+   the card off-center. */
+body > .card,
+body > .store-header,
+body > .store { position: relative; z-index: 1; }
