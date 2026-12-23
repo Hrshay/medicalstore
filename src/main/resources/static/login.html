@@ -7,6 +7,18 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="icons.css">
   <style>
+    /* ---------- Login page background (more noticeable) ---------- */
+    body.theme-login {
+      background-size: 200% 200%;
+      animation: bgShift 10s ease-in-out infinite;
+    }
+
+    .theme-login .bg-icons span {
+      opacity: 0.65;
+      font-size: calc(var(--s, 40px) * 1.6);
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.25));
+    }
+
     /* ---------- Welcome animation (larger and more noticeable) ---------- */
     #overlayWelcome {
       background: linear-gradient(135deg, #0d9488 0%, #38bdf8 50%, #8b5cf6 100%);
@@ -390,11 +402,17 @@
 
     usernameInput.addEventListener('focus', () => {
       greetingStarted = true;
-      if (skipUsernamePrompt) {          // focus was sent back here, so the
-        skipUsernamePrompt = false;      // password message speaks instead
+      if (skipUsernamePrompt) {          // focus was sent back here by the password
+        skipUsernamePrompt = false;      // tab, so its own message speaks instead
         return;
       }
-      speakPrompt('Enter the username');
+      if (usernameInput.value.trim()) {
+        // Username already entered: ask the user to verify it
+        showMessage('Verify the username', 'error');
+        speakPrompt('Verify the username');
+      } else {
+        speakPrompt('Enter the username');
+      }
     });
 
     passwordInput.addEventListener('focus', () => {
@@ -410,9 +428,9 @@
         return;
       }
 
-      // Username is already entered: ask the user to verify it
-      showMessage('Verify username', 'error');
-      speakPrompt('Verify username');
+      // Username is entered: ask for the password
+      msg.className = 'msg';
+      speakPrompt('Enter the password');
     });
 
     /* ---------- Form submit ---------- */
