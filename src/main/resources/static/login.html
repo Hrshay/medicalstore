@@ -427,13 +427,13 @@
         return;
       }
 
-      // Username is entered: ask for the password, or verify it if already typed
+      // Username is entered: ask for the password, or verify both if the password is typed too
       if (passwordInput.value.trim()) {
-        showMessage('Verify the password', 'error');
-        speakPrompt('Verify the password');
+        showMessage('Verify username and password and click on login', 'error');
+        speakPrompt('Verify username and password and click on login');
       } else {
-        msg.className = 'msg';
-        speakPrompt('Enter the password');
+        showMessage('Enter the password and click on login', 'error');
+        speakPrompt('Enter the password and click on login');
       }
     });
 

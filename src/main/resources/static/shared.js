@@ -95,6 +95,7 @@ function toggleReadAloud(btn) {
         z-index: 50;
       }
       body.store-page { padding-top: 72px; }
+      body > .store-header { z-index: 100 !important; }
 
       .site-footer {
         position: fixed;
