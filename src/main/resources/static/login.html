@@ -263,7 +263,6 @@
     <span class="sparkle" style="top: 62%; left: 70%; animation-delay: 0.5s">✨</span>
 
     <h2 class="welcome-title" id="greetingTitle">Welcome to Medical Store!</h2>
-    <p class="welcome-sub">Please enter your username and password to continue.</p>
     <p class="welcome-hint">Click anywhere to skip</p>
 
     <div class="welcome-bar"></div>
@@ -357,7 +356,7 @@
     // Spoken greeting. Browsers often block speech until the user has
     // interacted with the page, so we try on load and again on the first
     // click, tap or key press, until the greeting has actually started.
-    const GREETING_TEXT = greeting + '. Welcome to Medical Store. Please enter your username and password.';
+    const GREETING_TEXT = greeting + '. Welcome to Medical Store.';
     let greetingStarted = false;
 
     function speakGreeting() {
