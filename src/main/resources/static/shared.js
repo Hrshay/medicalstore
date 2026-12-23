@@ -76,3 +76,42 @@ function toggleReadAloud(btn) {
   btn.textContent = STOP_LABEL;
   window.speechSynthesis.speak(utterance);
 }
+
+/* ---------- Fixed footer (same on every page) ---------- */
+
+(function addFooter() {
+  function build() {
+    const style = document.createElement('style');
+    style.textContent = `
+      .site-footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0f766e;
+        color: #ffffff;
+        font-size: 0.9rem;
+        z-index: 50;
+        box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
+      }
+      body { padding-bottom: 64px; }
+      .voice-btn { bottom: 60px !important; }
+    `;
+    document.head.appendChild(style);
+
+    const footer = document.createElement('footer');
+    footer.className = 'site-footer';
+    footer.textContent = 'Medical Store © 2026 · All rights reserved';
+    document.body.appendChild(footer);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
