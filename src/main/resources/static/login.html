@@ -7,9 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="icons.css">
   <style>
-    /* ---------- Welcome animation (shown when the page opens) ---------- */
+    /* ---------- Welcome animation (larger and more noticeable) ---------- */
     #overlayWelcome {
       background: linear-gradient(135deg, #0d9488 0%, #38bdf8 50%, #8b5cf6 100%);
+      background-size: 200% 200%;
+      animation: bgShift 6s ease-in-out infinite;
       cursor: pointer;
       overflow: hidden;
       transition: opacity 0.6s ease;
@@ -17,49 +19,80 @@
 
     #overlayWelcome.leaving { opacity: 0; }
 
-    /* floating pills and capsules in the background */
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* floating pills and capsules */
     #overlayWelcome .w-float {
       position: absolute;
-      bottom: -90px;
-      font-size: 2.2rem;
-      opacity: 0.55;
+      bottom: -100px;
+      font-size: 3rem;
+      opacity: 0.7;
       animation: floatUp 6s linear infinite;
     }
 
-    /* soft glowing light behind the cross */
+    /* pulsing light behind the cross */
     #overlayWelcome .welcome-glow {
       position: absolute;
-      width: 300px;
-      height: 300px;
+      width: 420px;
+      height: 420px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%);
-      animation: glow 2.4s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%);
+      animation: glow 2s ease-in-out infinite;
     }
 
     @keyframes glow {
-      0%, 100% { transform: scale(0.9); opacity: 0.6; }
-      50%      { transform: scale(1.15); opacity: 1; }
+      0%, 100% { transform: scale(0.85); opacity: 0.6; }
+      50%      { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* two rings expanding out from the cross */
+    #overlayWelcome .welcome-ring {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.9);
+      animation: ringOut 2.4s ease-out infinite;
+    }
+
+    #overlayWelcome .welcome-ring.r2 { animation-delay: 1.2s; }
+
+    @keyframes ringOut {
+      from { transform: scale(0.6); opacity: 1; }
+      to   { transform: scale(1.8); opacity: 0; }
     }
 
     /* twinkling sparkles */
     #overlayWelcome .sparkle {
       position: absolute;
-      font-size: 1.6rem;
-      animation: twinkle 1.8s ease-in-out infinite;
+      font-size: 2.2rem;
+      animation: twinkle 1.4s ease-in-out infinite;
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0; transform: scale(0.5); }
-      50%      { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50%      { opacity: 1; transform: scale(1.3) rotate(20deg); }
     }
 
-    /* the medical cross */
+    /* the medical cross, bouncing gently after it arrives */
+    #overlayWelcome .welcome-cross-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
     #overlayWelcome .welcome-cross {
       position: relative;
-      width: 140px;
-      height: 140px;
-      z-index: 1;
-      animation: crossIn 0.9s cubic-bezier(.34, 1.56, .64, 1) both;
+      width: 180px;
+      height: 180px;
+      animation: crossIn 0.9s cubic-bezier(.34, 1.56, .64, 1) both, crossBob 2s ease-in-out 1s infinite;
     }
 
     #overlayWelcome .welcome-cross::before,
@@ -67,29 +100,34 @@
       content: "";
       position: absolute;
       background: linear-gradient(135deg, #ffffff 0%, #ccfbf1 100%);
-      border-radius: 20px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+      border-radius: 24px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
     }
 
     #overlayWelcome .welcome-cross::before {
       left: 50%;
       top: 0;
-      width: 40px;
-      height: 140px;
+      width: 52px;
+      height: 180px;
       transform: translateX(-50%);
     }
 
     #overlayWelcome .welcome-cross::after {
       top: 50%;
       left: 0;
-      width: 140px;
-      height: 40px;
+      width: 180px;
+      height: 52px;
       transform: translateY(-50%);
     }
 
     @keyframes crossIn {
       from { transform: scale(0) rotate(-180deg); opacity: 0; }
       to   { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes crossBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
     }
 
     /* text */
@@ -102,44 +140,47 @@
       text-align: center;
       opacity: 0;
       margin: 0;
+      padding: 0 16px;
       animation: fadeUp 0.7s ease forwards;
     }
 
     #overlayWelcome .welcome-title {
-      margin-top: 30px;
-      font-size: 2.5rem;
+      margin-top: 34px;
+      font-size: 2.9rem;
       font-weight: 800;
       letter-spacing: 0.5px;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      line-height: 1.2;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
       animation-delay: 0.7s;
     }
 
     #overlayWelcome .welcome-sub {
-      margin-top: 12px;
-      max-width: 380px;
-      font-size: 1.15rem;
-      font-weight: 600;
+      margin-top: 16px;
+      max-width: 460px;
+      font-size: 1.4rem;
+      font-weight: 700;
       line-height: 1.5;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
       animation-delay: 1.3s;
     }
 
     #overlayWelcome .welcome-hint {
-      margin-top: 26px;
-      font-size: 0.9rem;
-      animation: fadeUp 0.7s ease forwards, blink 1.6s ease-in-out infinite;
+      margin-top: 28px;
+      font-size: 1rem;
+      animation: fadeUp 0.7s ease forwards, blink 1.4s ease-in-out infinite;
       animation-delay: 2s, 2.7s;
     }
 
-    /* countdown bar that shrinks until the welcome fades out (matches 4.8s) */
+    /* countdown bar that shrinks until the welcome fades out (matches 6s) */
     #overlayWelcome .welcome-bar {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 6px;
+      height: 8px;
       background: #ffffff;
       transform-origin: left center;
-      animation: shrink 4.8s linear forwards;
+      animation: shrink 6s linear forwards;
     }
 
     @keyframes shrink {
@@ -148,13 +189,29 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(18px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes blink {
       0%, 100% { opacity: 0.6; }
       50%      { opacity: 1; }
+    }
+
+    /* ---------- Required-field markers and red error state ---------- */
+    .req {
+      color: #dc2626;
+      font-weight: 800;
+      margin-left: 3px;
+    }
+
+    input.missing {
+      border-color: #dc2626 !important;
+      background: #fff1f2 !important;
+    }
+
+    .msg.error {
+      font-size: 1rem;
     }
   </style>
 </head>
@@ -174,19 +231,24 @@
 
   <!-- Welcome animation: plays when the page opens -->
   <div class="overlay show" id="overlayWelcome" aria-live="polite" title="Click to continue">
-    <span class="w-float" style="left: 6%;  animation-delay: 0s">💊</span>
-    <span class="w-float" style="left: 20%; animation-delay: 1.2s">💉</span>
-    <span class="w-float" style="left: 36%; animation-delay: 0.5s">🩹</span>
-    <span class="w-float" style="left: 62%; animation-delay: 1.8s">🌡️</span>
-    <span class="w-float" style="left: 78%; animation-delay: 0.8s">💊</span>
-    <span class="w-float" style="left: 90%; animation-delay: 2.4s">🩺</span>
+    <span class="w-float" style="left: 4%;  animation-delay: 0s">💊</span>
+    <span class="w-float" style="left: 16%; animation-delay: 1.2s">💉</span>
+    <span class="w-float" style="left: 30%; animation-delay: 0.5s">🩹</span>
+    <span class="w-float" style="left: 66%; animation-delay: 1.8s">🌡️</span>
+    <span class="w-float" style="left: 80%; animation-delay: 0.8s">💊</span>
+    <span class="w-float" style="left: 92%; animation-delay: 2.4s">🩺</span>
 
     <div class="welcome-glow"></div>
-    <div class="welcome-cross"></div>
+    <div class="welcome-cross-wrap">
+      <span class="welcome-ring"></span>
+      <span class="welcome-ring r2"></span>
+      <div class="welcome-cross"></div>
+    </div>
 
-    <span class="sparkle" style="top: 26%; left: 30%; animation-delay: 0.2s">✨</span>
-    <span class="sparkle" style="top: 34%; left: 68%; animation-delay: 1s">✨</span>
-    <span class="sparkle" style="top: 64%; left: 36%; animation-delay: 1.6s">⭐</span>
+    <span class="sparkle" style="top: 20%; left: 24%; animation-delay: 0.2s">✨</span>
+    <span class="sparkle" style="top: 30%; left: 72%; animation-delay: 0.9s">✨</span>
+    <span class="sparkle" style="top: 68%; left: 30%; animation-delay: 1.5s">⭐</span>
+    <span class="sparkle" style="top: 62%; left: 70%; animation-delay: 0.5s">✨</span>
 
     <h2 class="welcome-title" id="greetingTitle">Welcome to Medical Store!</h2>
     <p class="welcome-sub">Please enter your username and password to continue.</p>
@@ -238,10 +300,10 @@
     <p class="subtitle">Sign in to manage your pharmacy</p>
 
     <form id="loginForm" novalidate>
-      <label for="username">Username</label>
+      <label for="username">Username <span class="req">*</span></label>
       <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
 
-      <label for="password">Password</label>
+      <label for="password">Password <span class="req">*</span></label>
       <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
 
       <button type="submit" class="primary" id="loginBtn">Login</button>
@@ -273,7 +335,7 @@
     /* ---------- Spoken prompts ---------- */
     function speakPrompt(text) {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();   // stop any reading already in progress
+      window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-IN';
       utterance.rate = 0.95;
@@ -301,33 +363,7 @@
       document.addEventListener(evt, speakGreeting, { passive: true });
     });
 
-    document.getElementById('username').addEventListener('focus', () => {
-      greetingStarted = true;            // never play the greeting over a field prompt
-      speakPrompt('Enter the username');
-    });
-
-    document.getElementById('password').addEventListener('focus', () => {
-      greetingStarted = true;
-      speakPrompt('Enter the password');
-    });
-
-    /* ---------- Welcome animation ---------- */
-    const welcome = document.getElementById('overlayWelcome');
-    let welcomeTimer;
-
-    function closeWelcome() {
-      clearTimeout(welcomeTimer);
-      if (!welcome.classList.contains('show')) return;
-      welcome.classList.add('leaving');
-      setTimeout(() => {
-        welcome.classList.remove('show', 'leaving');
-      }, 600);
-    }
-
-    welcomeTimer = setTimeout(closeWelcome, 4800);
-    welcome.addEventListener('click', closeWelcome);
-
-    /* ---------- Login logic ---------- */
+    /* ---------- Login logic (elements) ---------- */
     const VALID_USERNAME = 'adminadmin';
 
     const form = document.getElementById('loginForm');
@@ -341,6 +377,45 @@
       msg.className = 'msg ' + type;
     }
 
+    function markUsernameMissing(on) {
+      usernameInput.classList.toggle('missing', on);
+    }
+
+    usernameInput.addEventListener('input', () => {
+      if (usernameInput.value.trim()) markUsernameMissing(false);
+    });
+
+    /* ---------- Field focus: spoken prompts and username-first rule ---------- */
+    let skipUsernamePrompt = false;
+
+    usernameInput.addEventListener('focus', () => {
+      greetingStarted = true;
+      if (skipUsernamePrompt) {          // focus was sent back here, so the
+        skipUsernamePrompt = false;      // password message speaks instead
+        return;
+      }
+      speakPrompt('Enter the username');
+    });
+
+    passwordInput.addEventListener('focus', () => {
+      greetingStarted = true;
+
+      if (!usernameInput.value.trim()) {
+        // Username is empty: send the cursor back and ask for it
+        skipUsernamePrompt = true;
+        usernameInput.focus();
+        markUsernameMissing(true);
+        showMessage('Please enter the username first.', 'error');
+        speakPrompt('Please enter the username first');
+        return;
+      }
+
+      // Username is already entered: ask the user to verify it
+      showMessage('Verify username', 'error');
+      speakPrompt('Verify username');
+    });
+
+    /* ---------- Form submit ---------- */
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       closeWelcome();
@@ -348,8 +423,17 @@
       const username = usernameInput.value.trim();
       const password = passwordInput.value;
 
-      if (!username || !password) {
-        showMessage('Please enter both username and password.', 'error');
+      if (!username) {
+        markUsernameMissing(true);
+        usernameInput.focus();
+        showMessage('Please enter the username first.', 'error');
+        speakPrompt('Please enter the username first');
+        return;
+      }
+
+      if (!password) {
+        showMessage('Please enter your password.', 'error');
+        passwordInput.focus();
         return;
       }
 
@@ -365,10 +449,27 @@
         showMessage('Incorrect username. Please enter the correct username.', 'error');
         usernameInput.value = '';
         passwordInput.value = '';
+        markUsernameMissing(false);
         loginBtn.disabled = false;
         usernameInput.focus();
       }, 3000);
     });
+
+    /* ---------- Welcome animation (6 seconds, or click to skip) ---------- */
+    const welcome = document.getElementById('overlayWelcome');
+    let welcomeTimer;
+
+    function closeWelcome() {
+      clearTimeout(welcomeTimer);
+      if (!welcome.classList.contains('show')) return;
+      welcome.classList.add('leaving');
+      setTimeout(() => {
+        welcome.classList.remove('show', 'leaving');
+      }, 600);
+    }
+
+    welcomeTimer = setTimeout(closeWelcome, 6000);
+    welcome.addEventListener('click', closeWelcome);
 
     document.querySelectorAll('[data-go]').forEach((link) => {
       link.addEventListener('click', (e) => {
