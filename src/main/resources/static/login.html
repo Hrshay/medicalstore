@@ -427,9 +427,14 @@
         return;
       }
 
-      // Username is entered: ask for the password
-      msg.className = 'msg';
-      speakPrompt('Enter the password');
+      // Username is entered: ask for the password, or verify it if already typed
+      if (passwordInput.value.trim()) {
+        showMessage('Verify the password', 'error');
+        speakPrompt('Verify the password');
+      } else {
+        msg.className = 'msg';
+        speakPrompt('Enter the password');
+      }
     });
 
     /* ---------- Form submit ---------- */
@@ -458,11 +463,13 @@
       msg.className = 'msg';
 
       if (username === VALID_USERNAME) {
+        speakPrompt('Login successful');
         goWithTransition('overlayPills', 'Login successful! Opening your medical store…', 'medical-store.html', 2200);
         return;
       }
 
-      runTransition('overlayPills', 'Wrong username! Please enter the correct username.', () => {
+      speakPrompt('Login failed');
+      runTransition('overlayPills', 'Login failed! Wrong username. Please enter the correct username.', () => {
         showMessage('Incorrect username. Please enter the correct username.', 'error');
         usernameInput.value = '';
         passwordInput.value = '';
