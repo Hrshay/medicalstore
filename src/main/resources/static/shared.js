@@ -96,8 +96,13 @@ function toggleReadAloud(btn) {
         color: #ffffff;
         font-size: 0.9rem;
         z-index: 50;
+        box-sizing: border-box;
+        margin: 0;
         box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
       }
+      /* hide the footer while a loading or welcome overlay is on screen */
+      body:has(.overlay.show) .site-footer { display: none; }
+      html, body { margin: 0; }
       body { padding-bottom: 64px; }
       .voice-btn { bottom: 60px !important; }
     `;
