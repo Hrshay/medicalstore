@@ -156,6 +156,13 @@
         .dash-forms .status { font-size: 0.9rem; min-height: 1.2em; }
         .dash-forms .status.ok { color: #15803d; }
         .dash-forms .status.err { color: #dc2626; }
+        .dash-forms .rows { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); grid-column: 1 / -1; max-height: 260px; overflow-y: auto; }
+        .dash-forms .row-item { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
+        .dash-forms .row-item span { flex: 1; }
+        .dash-forms button.small { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+        .dash-forms button.danger { background: #dc2626; }
+        .dash-forms button.secondary { background: #64748b; }
+        .dash-forms input[readonly] { background: #f1f5f9; }
       </style>
 
       <form id="countryForm">
@@ -169,6 +176,7 @@
         <button type="submit">Save country</button>
         <div class="status" id="countryStatus"></div>
       </form>
+      <div class="rows" id="countryRows"></div>
 
       <form id="stateForm">
         <h2>State</h2>
@@ -183,6 +191,7 @@
         <button type="submit">Save state</button>
         <div class="status" id="stateStatus"></div>
       </form>
+      <div class="rows" id="stateRows"></div>
 
       <form id="cityForm">
         <h2>City</h2>
@@ -195,6 +204,7 @@
         <button type="submit">Save city</button>
         <div class="status" id="cityStatus"></div>
       </form>
+      <div class="rows" id="cityRows"></div>
     </section>
 
   </main>
