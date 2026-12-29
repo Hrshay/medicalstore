@@ -30,10 +30,8 @@
   function renderRows(containerId, items, textFor, onEdit, onDelete) {
     const box = document.getElementById(containerId);
     box.innerHTML = '';
-    if (!items.length) {
-      box.textContent = 'No records yet.';
-      return;
-    }
+    box.hidden = !items.length;
+    if (!items.length) return;
     items.forEach((item) => {
       const row = document.createElement('div');
       row.className = 'row-item';
