@@ -24,7 +24,6 @@
   // Put the form back to "add" mode: the ID can be typed again.
   function resetForm(form, idId) {
     form.reset();
-    document.getElementById(idId).readOnly = false;
     form.dataset.editing = '';
   }
 
@@ -146,7 +145,7 @@
   document.getElementById('countryForm').addEventListener('submit', (e) => {
     e.preventDefault();
     saveForm('countryForm', 'countryId', 'countries', 'countryStatus', () => ({
-      countryId: Number(document.getElementById('countryId').value),
+      countryId: document.getElementById('countryId').value ? Number(document.getElementById('countryId').value) : null,
       countryName: document.getElementById('countryName').value.trim(),
       isoCode: document.getElementById('isoCode').value.trim()
     }), 'Country saved.');
@@ -155,7 +154,7 @@
   document.getElementById('stateForm').addEventListener('submit', (e) => {
     e.preventDefault();
     saveForm('stateForm', 'stateId', 'states', 'stateStatus', () => ({
-      stateId: Number(document.getElementById('stateId').value),
+      stateId: document.getElementById('stateId').value ? Number(document.getElementById('stateId').value) : null,
       stateName: document.getElementById('stateName').value.trim(),
       countryId: Number(document.getElementById('stateCountry').value)
     }), 'State saved.');
@@ -164,7 +163,7 @@
   document.getElementById('cityForm').addEventListener('submit', (e) => {
     e.preventDefault();
     saveForm('cityForm', 'citiesId', 'cities', 'cityStatus', () => ({
-      citiesId: document.getElementById('citiesId').value.trim(),
+      citiesId: document.getElementById('citiesId').value.trim() || null,
       cityName: document.getElementById('cityName').value.trim(),
       districtId: Number(document.getElementById('districtId').value)
     }), 'City saved.');
