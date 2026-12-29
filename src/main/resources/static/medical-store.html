@@ -145,8 +145,61 @@
       </article>
     </div>
 
+    <section class="dash-forms" id="dashboard-forms">
+      <style>
+        .dash-forms { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .dash-forms form { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; gap: 10px; }
+        .dash-forms h2 { margin: 0 0 6px; font-size: 1.2rem; }
+        .dash-forms label { font-size: 0.9rem; font-weight: 600; }
+        .dash-forms input, .dash-forms select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; }
+        .dash-forms button { padding: 11px; border: 0; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
+        .dash-forms .status { font-size: 0.9rem; min-height: 1.2em; }
+        .dash-forms .status.ok { color: #15803d; }
+        .dash-forms .status.err { color: #dc2626; }
+      </style>
+
+      <form id="countryForm">
+        <h2>Country</h2>
+        <label for="countryId">Country ID</label>
+        <input type="number" id="countryId" required>
+        <label for="countryName">Country name</label>
+        <input type="text" id="countryName" required>
+        <label for="isoCode">ISO code</label>
+        <input type="text" id="isoCode" maxlength="10">
+        <button type="submit">Save country</button>
+        <div class="status" id="countryStatus"></div>
+      </form>
+
+      <form id="stateForm">
+        <h2>State</h2>
+        <label for="stateId">State ID</label>
+        <input type="number" id="stateId" required>
+        <label for="stateName">State name</label>
+        <input type="text" id="stateName" required>
+        <label for="stateCountry">Country</label>
+        <select id="stateCountry" required>
+          <option value="">Select country</option>
+        </select>
+        <button type="submit">Save state</button>
+        <div class="status" id="stateStatus"></div>
+      </form>
+
+      <form id="cityForm">
+        <h2>City</h2>
+        <label for="citiesId">City ID</label>
+        <input type="text" id="citiesId" required>
+        <label for="cityName">City name</label>
+        <input type="text" id="cityName" required>
+        <label for="districtId">District ID</label>
+        <input type="number" id="districtId" required>
+        <button type="submit">Save city</button>
+        <div class="status" id="cityStatus"></div>
+      </form>
+    </section>
+
   </main>
 
   <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>
