@@ -310,9 +310,9 @@
     <h1>Medical Store</h1>
     <p class="subtitle">Sign in to manage your pharmacy</p>
 
-    <form id="loginForm" novalidate>
+    <form id="loginForm" novalidate autocomplete="off">
       <label for="username">Username <span class="req">*</span></label>
-      <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+      <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="off" required>
 
       <label for="password">Password <span class="req">*</span></label>
       <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
@@ -462,21 +462,36 @@
       loginBtn.disabled = true;
       msg.className = 'msg';
 
-      if (username === VALID_USERNAME) {
-        speakPrompt('Login successful');
-        goWithTransition('overlayPills', 'Login successful! Opening your medical store…', 'medical-store.html', 2200);
-        return;
-      }
+      // The server checks the username and password against the users table.
+      // A successful login redirects to medical-store.html; a failure redirects to login.html?error.
+      const body = new URLSearchParams({ username, password });
+      fetch('/login', { method: 'POST', body, credentials: 'same-origin' })
+        .then((res) => {
+          const loggedIn = res.ok && res.url.endsWith('/medical-store.html');
+          if (loggedIn) {
+            speakPrompt('Login successful');
+            goWithTransition('overlayPills', 'Login successful! Opening your medical store…', 'medical-store.html', 2200);
+          } else {
+            speakPrompt('Login failed');
+            runTransition('overlayPills', 'Login failed! Wrong username or password.', () => {
+              showMessage('Incorrect username or password. Please try again.', 'error');
+              passwordInput.value = '';
+              loginBtn.disabled = false;
+              passwordInput.focus();
+            }, 3000);
+          }
+        })
+        .catch(() => {
+          loginBtn.disabled = false;
+          showMessage('Could not reach the server. Please try again.', 'error');
+        });
+    });
 
-      speakPrompt('Login failed');
-      runTransition('overlayPills', 'Login failed! Wrong username. Please enter the correct username.', () => {
-        showMessage('Incorrect username. Please enter the correct username.', 'error');
-        usernameInput.value = '';
-        passwordInput.value = '';
-        markUsernameMissing(false);
-        loginBtn.disabled = false;
-        usernameInput.focus();
-      }, 3000);
+    /* ---------- Clear the fields when the page is shown again (Back button, after logout) ---------- */
+    window.addEventListener('pageshow', () => {
+      usernameInput.value = '';
+      passwordInput.value = '';
+      markUsernameMissing(false);
     });
 
     /* ---------- Welcome animation (6 seconds, or click to skip) ---------- */
