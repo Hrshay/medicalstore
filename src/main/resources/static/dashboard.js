@@ -48,7 +48,7 @@
     const form = document.getElementById(info.form);
     form.reset();
     form.dataset.editing = '';
-    document.getElementById(info.id).value = nextIdFor(kind);
+    document.getElementById(info.id).value = '';
   }
 
   function renderRows(kind, textFor, onEdit, onDelete) {
@@ -207,8 +207,27 @@
     form.insertBefore(cancel, form.querySelector('.status'));
   });
 
-  // Start: load the lists, then show the next ID in each empty form.
-  loadAll().then(() => {
-    Object.keys(KINDS).forEach(clearForm);
+  // The ID is filled in only after all the details of the record are entered (new records only).
+  const REQUIRED = {
+    country: ['countryName', 'isoCode'],
+    state: ['stateName', 'stateCountry'],
+    city: ['cityName', 'districtId']
+  };
+
+  function refreshIdPreview(kind) {
+    const form = document.getElementById(KINDS[kind].form);
+    if (form.dataset.editing === 'yes') return;
+    const complete = REQUIRED[kind].every((fieldId) =>
+      document.getElementById(fieldId).value.trim() !== '');
+    document.getElementById(KINDS[kind].id).value = complete ? nextIdFor(kind) : '';
+  }
+
+  Object.keys(KINDS).forEach((kind) => {
+    const form = document.getElementById(KINDS[kind].form);
+    form.addEventListener('input', () => refreshIdPreview(kind));
+    form.addEventListener('change', () => refreshIdPreview(kind));
   });
+
+  // Start: load the lists. The ID fields stay empty until a name is typed.
+  loadAll();
 })();
