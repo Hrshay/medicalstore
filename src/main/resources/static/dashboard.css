@@ -1,0 +1,44 @@
+/* Dashboard form pages and the links to them. */
+        .dash-forms { max-width: 520px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 20px; }
+        .dash-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+        .dash-forms form { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; gap: 10px; }
+        .dash-forms h2 { margin: 0 0 6px; font-size: 1.2rem; }
+        .dash-forms label { font-size: 0.9rem; font-weight: 600; }
+        .dash-forms input, .dash-forms select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; }
+        .dash-forms button { padding: 11px; border: 0; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
+        .dash-forms .status { font-size: 0.9rem; min-height: 1.2em; }
+        .dash-forms .status.ok { color: #15803d; }
+        .dash-forms .status.err { color: #dc2626; }
+        .dash-forms .rows { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); overflow-x: auto; }
+        .dash-forms .row-item:nth-child(even) { background: #f8fafc; }
+        .dash-forms .row-item:last-child { border-bottom: 0; }
+        .dash-forms .row-item { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
+        .dash-forms .row-item span { flex: 1; }
+        .dash-forms button.small { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+        .dash-forms button.danger { background: #dc2626; }
+        .dash-forms button.secondary { background: #64748b; }
+        .dash-forms input[readonly] { background: #f1f5f9; }
+      
+
+/* Back link on each form page */
+.dash-back { font-weight: 700; color: #0f766e; text-decoration: none; }
+.dash-back:hover { text-decoration: underline; }
+
+/* Links to the four form pages on the store page */
+.dash-nav { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .dash-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .dash-nav { grid-template-columns: 1fr; } }
+.dash-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); text-decoration: none; color: #0f172a; display: flex; flex-direction: column; gap: 6px; transition: transform 0.15s; }
+.dash-card:hover { transform: translateY(-3px); }
+.dash-card-title { font-weight: 800; font-size: 1.15rem; color: #0f766e; }
+.dash-card-text { font-size: 0.9rem; color: #475569; }
+
+/* Records table and pager */
+.dash-forms .records { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dash-forms .records th, .dash-forms .records td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+.dash-forms .records th { font-size: 0.85rem; color: #475569; }
+.dash-forms .records tbody tr:nth-child(even) { background: #f8fafc; }
+.dash-forms .records td.actions { white-space: nowrap; }
+.dash-forms .records td.actions button { margin-right: 6px; }
+.dash-forms .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 0.9rem; }
+.dash-forms button:disabled { opacity: 0.5; cursor: not-allowed; }

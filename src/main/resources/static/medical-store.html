@@ -6,6 +6,7 @@
   <title>Medical Store Dashboard</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="icons.css">
+  <link rel="stylesheet" href="dashboard.css">
 </head>
 <body class="store-page theme-store">
 
@@ -145,81 +146,27 @@
       </article>
     </div>
 
-    <section class="dash-forms" id="dashboard-forms">
-      <style>
-        .dash-forms { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
-        .dash-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-        @media (max-width: 900px) { .dash-forms { grid-template-columns: 1fr; } }
-        .dash-forms form { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; gap: 10px; }
-        .dash-forms h2 { margin: 0 0 6px; font-size: 1.2rem; }
-        .dash-forms label { font-size: 0.9rem; font-weight: 600; }
-        .dash-forms input, .dash-forms select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; }
-        .dash-forms button { padding: 11px; border: 0; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
-        .dash-forms .status { font-size: 0.9rem; min-height: 1.2em; }
-        .dash-forms .status.ok { color: #15803d; }
-        .dash-forms .status.err { color: #dc2626; }
-        .dash-forms .rows { background: #fff; border-radius: 16px; padding: 8px 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); max-height: 320px; overflow-y: auto; }
-        .dash-forms .row-item:nth-child(even) { background: #f8fafc; }
-        .dash-forms .row-item:last-child { border-bottom: 0; }
-        .dash-forms .row-item { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
-        .dash-forms .row-item span { flex: 1; }
-        .dash-forms button.small { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
-        .dash-forms button.danger { background: #dc2626; }
-        .dash-forms button.secondary { background: #64748b; }
-        .dash-forms input[readonly] { background: #f1f5f9; }
-      </style>
-
-      <div class="dash-col">
-      <form id="countryForm">
-        <h2>Country</h2>
-        <label for="countryId">Country ID</label>
-        <input type="number" id="countryId" readonly>
-        <label for="countryName">Country name</label>
-        <input type="text" id="countryName" required>
-        <label for="isoCode">ISO code</label>
-        <input type="text" id="isoCode" maxlength="10">
-        <button type="submit">Save country</button>
-        <div class="status" id="countryStatus"></div>
-      </form>
-      <div class="rows" id="countryRows"></div>
-      </div>
-
-      <div class="dash-col">
-      <form id="stateForm">
-        <h2>State</h2>
-        <label for="stateId">State ID</label>
-        <input type="number" id="stateId" readonly>
-        <label for="stateName">State name</label>
-        <input type="text" id="stateName" required>
-        <label for="stateCountry">Country</label>
-        <select id="stateCountry" required>
-          <option value="">Select country</option>
-        </select>
-        <button type="submit">Save state</button>
-        <div class="status" id="stateStatus"></div>
-      </form>
-      <div class="rows" id="stateRows"></div>
-      </div>
-
-      <div class="dash-col">
-      <form id="cityForm">
-        <h2>City</h2>
-        <label for="citiesId">City ID</label>
-        <input type="text" id="citiesId" readonly>
-        <label for="cityName">City name</label>
-        <input type="text" id="cityName" required>
-        <label for="districtId">District ID</label>
-        <input type="number" id="districtId" required>
-        <button type="submit">Save city</button>
-        <div class="status" id="cityStatus"></div>
-      </form>
-      <div class="rows" id="cityRows"></div>
-      </div>
+    <section class="dash-nav" id="dashboard-links">
+      <a class="dash-card" href="country.html">
+        <span class="dash-card-title">Country</span>
+        <span class="dash-card-text">Add, edit or delete countries</span>
+      </a>
+      <a class="dash-card" href="state.html">
+        <span class="dash-card-title">State</span>
+        <span class="dash-card-text">Add, edit or delete states</span>
+      </a>
+      <a class="dash-card" href="district.html">
+        <span class="dash-card-title">District</span>
+        <span class="dash-card-text">Add, edit or delete districts</span>
+      </a>
+      <a class="dash-card" href="city.html">
+        <span class="dash-card-title">City</span>
+        <span class="dash-card-text">Add, edit or delete cities</span>
+      </a>
     </section>
 
   </main>
 
   <script src="shared.js"></script>
-  <script src="dashboard.js"></script>
 </body>
 </html>

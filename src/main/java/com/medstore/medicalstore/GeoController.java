@@ -18,11 +18,14 @@ public class GeoController {
 
     private final CountryRepository countries;
     private final StateRepository states;
+    private final DistrictRepository districts;
     private final CityRepository cities;
 
-    public GeoController(CountryRepository countries, StateRepository states, CityRepository cities) {
+    public GeoController(CountryRepository countries, StateRepository states,
+                         DistrictRepository districts, CityRepository cities) {
         this.countries = countries;
         this.states = states;
+        this.districts = districts;
         this.cities = cities;
     }
 
@@ -57,6 +60,22 @@ public class GeoController {
 
     @DeleteMapping("/states/{id}")
     public void deleteState(@PathVariable Integer id) { states.deleteById(id); }
+
+    @GetMapping("/districts")
+    public List<District> listDistricts() { return districts.findAll(); }
+
+    @PostMapping("/districts")
+    public District saveDistrict(@RequestBody District district) {
+        if (district.getDistrictId() == null) {
+            int next = districts.findAll().stream()
+                    .mapToInt(District::getDistrictId).max().orElse(0) + 1;
+            district.setDistrictId(next);
+        }
+        return districts.save(district);
+    }
+
+    @DeleteMapping("/districts/{id}")
+    public void deleteDistrict(@PathVariable Integer id) { districts.deleteById(id); }
 
     @GetMapping("/cities")
     public List<City> listCities() { return cities.findAll(); }

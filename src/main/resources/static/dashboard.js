@@ -1,17 +1,33 @@
 /*
- * Dashboard forms and lists: countries, states and cities (create, read, update, delete).
+ * One dashboard form page (country, state, district or city).
+ * Each page sets its kind in <body data-kind="...">.
  */
 (function () {
-  const cache = { country: [], state: [], city: [] };
+  const kind = document.body.dataset.kind;
 
   const KINDS = {
-    country: { form: 'countryForm', id: 'countryId', idName: 'countryId', status: 'countryStatus', rows: 'countryRows', api: 'countries', label: 'Country' },
-    state:   { form: 'stateForm',   id: 'stateId',   idName: 'stateId',   status: 'stateStatus',   rows: 'stateRows',   api: 'states',    label: 'State' },
-    city:    { form: 'cityForm',    id: 'citiesId',  idName: 'citiesId',  status: 'cityStatus',    rows: 'cityRows',    api: 'cities',    label: 'City' }
+    country:  { form: 'countryForm',  id: 'countryId', idName: 'countryId',  status: 'countryStatus',  rows: 'countryRows',  api: 'countries', label: 'Country' },
+    state:    { form: 'stateForm',    id: 'stateId',   idName: 'stateId',    status: 'stateStatus',    rows: 'stateRows',    api: 'states',    label: 'State' },
+    district: { form: 'districtForm', id: 'distId',    idName: 'districtId', status: 'districtStatus', rows: 'districtRows', api: 'districts', label: 'District' },
+    city:     { form: 'cityForm',     id: 'citiesId',  idName: 'citiesId',   status: 'cityStatus',     rows: 'cityRows',     api: 'cities',    label: 'City' }
   };
 
+  // Fields that must be filled before the ID is shown (new records only).
+  const REQUIRED = {
+    country: ['countryName', 'isoCode'],
+    state: ['stateName', 'stateCountry'],
+    district: ['distName', 'distState'],
+    city: ['cityName', 'districtId']
+  };
+
+  const info = KINDS[kind];
+  const form = document.getElementById(info.form);
+  const cache = { country: [], state: [], district: [], city: [] };
+
+  const $ = (id) => document.getElementById(id);
+
   function setStatus(id, text, ok) {
-    const el = document.getElementById(id);
+    const el = $(id);
     el.textContent = text;
     el.className = 'status ' + (ok ? 'ok' : 'err');
   }
@@ -27,8 +43,13 @@
     return res.status === 204 ? null : res.json().catch(() => null);
   }
 
+  // The ID of a record in this page's list.
+  function idOf(item) {
+    return kind === 'city' ? item.citiesId : item[kind + 'Id'];
+  }
+
   // The ID the next new record will get (the server uses the same rule).
-  function nextIdFor(kind) {
+  function nextId() {
     if (kind === 'city') {
       const max = cache.city
         .map((c) => c.citiesId)
@@ -36,198 +57,245 @@
         .reduce((m, id) => Math.max(m, parseInt(id.substring(1), 10)), 0);
       return 'C' + String(max + 1).padStart(3, '0');
     }
-    const list = cache[kind];
-    const idKey = kind + 'Id';
-    const max = list.reduce((m, item) => Math.max(m, item[idKey]), 0);
-    return max + 1;
+    return cache[kind].reduce((m, item) => Math.max(m, item[kind + 'Id']), 0) + 1;
   }
 
-  // Show the next ID in the field, and make sure the form is in "add" mode.
-  function clearForm(kind) {
-    const info = KINDS[kind];
-    const form = document.getElementById(info.form);
+  function clearForm() {
     form.reset();
     form.dataset.editing = '';
-    document.getElementById(info.id).value = '';
+    $(info.id).value = '';
   }
 
-  function renderRows(kind, textFor, onEdit, onDelete) {
-    const info = KINDS[kind];
-    const box = document.getElementById(info.rows);
+  // Table columns, the cells of each row, and how Edit fills the form.
+  const VIEW = {
+    country: {
+      columns: ['Country ID', 'Country name', 'ISO code'],
+      cells: (c) => [c.countryId, c.countryName, c.isoCode || ''],
+      fill: (c) => {
+        $('countryId').value = c.countryId;
+        $('countryName').value = c.countryName || '';
+        $('isoCode').value = c.isoCode || '';
+      }
+    },
+    state: {
+      columns: ['State ID', 'State name', 'Country ID'],
+      cells: (s) => [s.stateId, s.stateName, s.countryId],
+      fill: (s) => {
+        $('stateId').value = s.stateId;
+        $('stateName').value = s.stateName || '';
+        $('stateCountry').value = s.countryId;
+      }
+    },
+    district: {
+      columns: ['District ID', 'District name', 'State ID'],
+      cells: (d) => [d.districtId, d.districtName, d.stateId],
+      fill: (d) => {
+        $('distId').value = d.districtId;
+        $('distName').value = d.districtName || '';
+        $('distState').value = d.stateId;
+      }
+    },
+    city: {
+      columns: ['City ID', 'City name', 'District ID'],
+      cells: (c) => [c.citiesId, c.cityName, c.districtId],
+      fill: (c) => {
+        $('citiesId').value = c.citiesId;
+        $('cityName').value = c.cityName || '';
+        $('districtId').value = c.districtId;
+      }
+    }
+  };
+
+  // Fill a dropdown with options, keeping the value the user had selected.
+  function fillDropdown(selectId, placeholder, items, valueOf, labelOf) {
+    const select = $(selectId);
+    const current = select.value;
+    select.innerHTML = '<option value="">' + placeholder + '</option>' +
+      items.map((item) => '<option value="' + valueOf(item) + '">' + labelOf(item) + '</option>').join('');
+    select.value = current;
+  }
+
+  function fillDropdowns() {
+    if (kind === 'state') {
+      fillDropdown('stateCountry', 'Select country', cache.country,
+        (c) => c.countryId, (c) => c.countryId + ' - ' + c.countryName);
+    }
+    if (kind === 'district') {
+      fillDropdown('distState', 'Select state', cache.state,
+        (s) => s.stateId, (s) => s.stateId + ' - ' + s.stateName);
+    }
+  }
+
+  function button(text, className, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  const PAGE_SIZE = 10;
+  let page = 1;
+
+  function renderRows() {
+    const box = $(info.rows);
     const items = cache[kind];
     box.innerHTML = '';
     box.hidden = !items.length;
     if (!items.length) return;
 
-    items.forEach((item) => {
-      const row = document.createElement('div');
-      row.className = 'row-item';
+    const pages = Math.ceil(items.length / PAGE_SIZE);
+    page = Math.min(Math.max(page, 1), pages);
+    const shown = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-      const label = document.createElement('span');
-      label.textContent = textFor(item);
+    const table = document.createElement('table');
+    table.className = 'records';
 
-      const edit = document.createElement('button');
-      edit.type = 'button';
-      edit.className = 'small';
-      edit.textContent = 'Edit';
-      edit.addEventListener('click', () => onEdit(item));
-
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'small danger';
-      del.textContent = 'Delete';
-      del.addEventListener('click', () => onDelete(item));
-
-      row.append(label, edit, del);
-      box.appendChild(row);
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    VIEW[kind].columns.concat('Actions').forEach((title) => {
+      const th = document.createElement('th');
+      th.textContent = title;
+      headRow.appendChild(th);
     });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    shown.forEach((item) => {
+      const tr = document.createElement('tr');
+      VIEW[kind].cells(item).forEach((value) => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      const actions = document.createElement('td');
+      actions.className = 'actions';
+      actions.append(
+        button('Edit', 'small', () => {
+          VIEW[kind].fill(item);
+          form.dataset.editing = 'yes';
+        }),
+        button('Delete', 'small danger', () => removeRecord(idOf(item)))
+      );
+      tr.appendChild(actions);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    const pager = document.createElement('div');
+    pager.className = 'pager';
+    const prev = button('‹ Prev', 'small secondary', () => { page -= 1; renderRows(); });
+    prev.disabled = page === 1;
+    const status = document.createElement('span');
+    status.textContent = 'Page ' + page + ' of ' + pages + ' (' + items.length + ' records)';
+    const next = button('Next ›', 'small secondary', () => { page += 1; renderRows(); });
+    next.disabled = page === pages;
+    pager.append(prev, status, next);
+
+    box.append(table, pager);
   }
 
-  function refreshDropdown() {
-    const select = document.getElementById('stateCountry');
-    const current = select.value;
-    select.innerHTML = '<option value="">Select country</option>' +
-      cache.country.map((c) => '<option value="' + c.countryId + '">' + c.countryId + ' - ' + c.countryName + '</option>').join('');
-    select.value = current;
-  }
-
-  // Reload all three lists and the country dropdown. The form fields are not touched.
+  // Reload this page's list and the dropdowns. The form fields are not touched.
   async function loadAll() {
-    try {
-      cache.country = await request('GET', '/api/countries');
-      cache.state = await request('GET', '/api/states');
-      cache.city = await request('GET', '/api/cities');
-    } catch (err) {
-      setStatus('countryStatus', 'Could not load records: ' + err.message, false);
-      return;
+    // Each list loads on its own, so one missing endpoint does not empty the dropdowns.
+    const failed = [];
+    async function fetchList(key) {
+      try {
+        cache[key] = await request('GET', '/api/' + KINDS[key].api);
+      } catch (err) {
+        failed.push(key);
+        cache[key] = cache[key] || [];
+      }
+    }
+    for (const key of Object.keys(KINDS)) {
+      await fetchList(key);
     }
 
-    refreshDropdown();
+    if (failed.length) {
+      setStatus(info.status, 'Could not load ' + failed.join(', ') + '. Restart the app with the latest files.', false);
+    }
 
-    renderRows('country',
-      (c) => c.countryId + ' - ' + c.countryName + (c.isoCode ? ' (' + c.isoCode + ')' : ''),
-      (c) => {
-        const form = document.getElementById('countryForm');
-        document.getElementById('countryId').value = c.countryId;
-        document.getElementById('countryName').value = c.countryName || '';
-        document.getElementById('isoCode').value = c.isoCode || '';
-        form.dataset.editing = 'yes';
-      },
-      (c) => removeRecord('country', c.countryId, 'Delete this country? Its states may block the delete.'));
+    const COUNTERS = { country: 'statCountry', state: 'statState', district: 'statDistrict', city: 'statCity' };
+    Object.keys(COUNTERS).forEach((key) => {
+      $(COUNTERS[key]).textContent = cache[key].length;
+    });
 
-    renderRows('state',
-      (s) => s.stateId + ' - ' + s.stateName + ' (country ' + s.countryId + ')',
-      (s) => {
-        const form = document.getElementById('stateForm');
-        document.getElementById('stateId').value = s.stateId;
-        document.getElementById('stateName').value = s.stateName || '';
-        document.getElementById('stateCountry').value = s.countryId;
-        form.dataset.editing = 'yes';
-      },
-      (s) => removeRecord('state', s.stateId, 'Delete this state?'));
-
-    renderRows('city',
-      (c) => c.citiesId + ' - ' + c.cityName + ' (district ' + c.districtId + ')',
-      (c) => {
-        const form = document.getElementById('cityForm');
-        document.getElementById('citiesId').value = c.citiesId;
-        document.getElementById('cityName').value = c.cityName || '';
-        document.getElementById('districtId').value = c.districtId;
-        form.dataset.editing = 'yes';
-      },
-      (c) => removeRecord('city', c.citiesId, 'Delete this city?'));
+    fillDropdowns();
+    renderRows();
   }
 
-  async function removeRecord(kind, id, question) {
-    const info = KINDS[kind];
-    if (!confirm(question)) return;
+  async function removeRecord(id) {
+    if (!confirm('Delete this ' + info.label.toLowerCase() + '?')) return;
     try {
       await request('DELETE', '/api/' + info.api + '/' + encodeURIComponent(id));
       await loadAll();
       setStatus(info.status, info.label + ' deleted.', true);
-      if (document.getElementById(info.id).value == id) clearForm(kind);
+      if ($(info.id).value == id) clearForm();
     } catch (err) {
-      setStatus(info.status, 'Could not delete. Remove linked records first (for example, states that use this country).', false);
+      setStatus(info.status, 'Could not delete: ' + err.message + ' Remove linked records first.', false);
     }
   }
 
-  // Save a record. Only an edited record sends its ID; a new one gets the next ID from the server.
-  async function saveRecord(kind, build) {
-    const info = KINDS[kind];
-    const form = document.getElementById(info.form);
+  // What is sent when saving. Only an edited record sends its ID; a new one gets the next ID from the server.
+  const BUILD = {
+    country: (editing) => ({
+      countryId: editing ? Number($('countryId').value) : null,
+      countryName: $('countryName').value.trim(),
+      isoCode: $('isoCode').value.trim()
+    }),
+    state: (editing) => ({
+      stateId: editing ? Number($('stateId').value) : null,
+      stateName: $('stateName').value.trim(),
+      countryId: Number($('stateCountry').value)
+    }),
+    district: (editing) => ({
+      districtId: editing ? Number($('distId').value) : null,
+      districtName: $('distName').value.trim(),
+      stateId: Number($('distState').value)
+    }),
+    city: (editing) => ({
+      citiesId: editing ? $('citiesId').value.trim() : null,
+      cityName: $('cityName').value.trim(),
+      districtId: Number($('districtId').value)
+    })
+  };
+
+  async function saveRecord() {
     const editing = form.dataset.editing === 'yes';
+    if (!editing) page = Infinity;
     try {
-      const saved = await request('POST', '/api/' + info.api, build(editing));
+      const saved = await request('POST', '/api/' + info.api, BUILD[kind](editing));
       await loadAll();
       form.reset();
       form.dataset.editing = '';
       const newId = saved ? saved[info.idName] : '';
-      document.getElementById(info.id).value = newId;
+      $(info.id).value = newId;
       setStatus(info.status, info.label + (editing ? ' updated' : ' saved') + ' with ID ' + newId + '.', true);
     } catch (err) {
-      setStatus(info.status, 'Could not save. Check the values, and that linked records exist.', false);
+      setStatus(info.status, 'Could not save: ' + err.message + ' Check the values, and that linked records exist.', false);
     }
   }
 
-  document.getElementById('countryForm').addEventListener('submit', (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    saveRecord('country', (editing) => ({
-      countryId: editing ? Number(document.getElementById('countryId').value) : null,
-      countryName: document.getElementById('countryName').value.trim(),
-      isoCode: document.getElementById('isoCode').value.trim()
-    }));
+    saveRecord();
   });
 
-  document.getElementById('stateForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    saveRecord('state', (editing) => ({
-      stateId: editing ? Number(document.getElementById('stateId').value) : null,
-      stateName: document.getElementById('stateName').value.trim(),
-      countryId: Number(document.getElementById('stateCountry').value)
-    }));
-  });
-
-  document.getElementById('cityForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    saveRecord('city', (editing) => ({
-      citiesId: editing ? document.getElementById('citiesId').value.trim() : null,
-      cityName: document.getElementById('cityName').value.trim(),
-      districtId: Number(document.getElementById('districtId').value)
-    }));
-  });
-
-  // "Clear form" button on each form
-  Object.keys(KINDS).forEach((kind) => {
-    const form = document.getElementById(KINDS[kind].form);
-    const cancel = document.createElement('button');
-    cancel.type = 'button';
-    cancel.className = 'secondary';
-    cancel.textContent = 'Clear form';
-    cancel.addEventListener('click', () => clearForm(kind));
-    form.insertBefore(cancel, form.querySelector('.status'));
-  });
+  // "Clear form" button
+  const cancel = button('Clear form', 'secondary', clearForm);
+  form.insertBefore(cancel, form.querySelector('.status'));
 
   // The ID is filled in only after all the details of the record are entered (new records only).
-  const REQUIRED = {
-    country: ['countryName', 'isoCode'],
-    state: ['stateName', 'stateCountry'],
-    city: ['cityName', 'districtId']
-  };
-
-  function refreshIdPreview(kind) {
-    const form = document.getElementById(KINDS[kind].form);
+  function refreshIdPreview() {
     if (form.dataset.editing === 'yes') return;
-    const complete = REQUIRED[kind].every((fieldId) =>
-      document.getElementById(fieldId).value.trim() !== '');
-    document.getElementById(KINDS[kind].id).value = complete ? nextIdFor(kind) : '';
+    const complete = REQUIRED[kind].every((fieldId) => $(fieldId).value.trim() !== '');
+    $(info.id).value = complete ? nextId() : '';
   }
+  form.addEventListener('input', refreshIdPreview);
+  form.addEventListener('change', refreshIdPreview);
 
-  Object.keys(KINDS).forEach((kind) => {
-    const form = document.getElementById(KINDS[kind].form);
-    form.addEventListener('input', () => refreshIdPreview(kind));
-    form.addEventListener('change', () => refreshIdPreview(kind));
-  });
-
-  // Start: load the lists. The ID fields stay empty until a name is typed.
   loadAll();
 })();
