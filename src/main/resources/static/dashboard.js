@@ -137,13 +137,39 @@
 
   const PAGE_SIZE = 10;
   let page = 1;
+  let query = '';
+
+  // While searching, only names that contain the typed letters are shown. Names that start with them come first. An empty search shows all.
+  function sortedItems() {
+    const items = cache[kind];
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    const name = (item) => String(VIEW[kind].cells(item)[1]).toLowerCase();
+    const found = items.filter((item) => name(item).includes(q));
+    // Names that start with the text come first; the sort keeps the rest in their usual order.
+    return found.sort((a, b) => Number(!name(a).startsWith(q)) - Number(!name(b).startsWith(q)));
+  }
+
+  $('searchBox').addEventListener('input', () => {
+    query = $('searchBox').value;
+    page = 1;
+    renderRows();
+  });
 
   function renderRows() {
     const box = $(info.rows);
-    const items = cache[kind];
+    const all = cache[kind];
+    const items = sortedItems();
     box.innerHTML = '';
-    box.hidden = !items.length;
-    if (!items.length) return;
+    box.hidden = !all.length;
+    if (!all.length) return;
+    if (!items.length) {
+      const note = document.createElement('p');
+      note.className = 'no-match';
+      note.textContent = 'No names start with "' + query.trim() + '".';
+      box.appendChild(note);
+      return;
+    }
 
     const pages = Math.ceil(items.length / PAGE_SIZE);
     page = Math.min(Math.max(page, 1), pages);
@@ -217,11 +243,6 @@
     if (failed.length) {
       setStatus(info.status, 'Could not load ' + failed.join(', ') + '. Restart the app with the latest files.', false);
     }
-
-    const COUNTERS = { country: 'statCountry', state: 'statState', district: 'statDistrict', city: 'statCity' };
-    Object.keys(COUNTERS).forEach((key) => {
-      $(COUNTERS[key]).textContent = cache[key].length;
-    });
 
     fillDropdowns();
     renderRows();

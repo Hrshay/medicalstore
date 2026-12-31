@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="icons.css">
   <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body class="store-page theme-store">
 
@@ -33,10 +34,24 @@
         <h2>Welcome back, adminadmin 👋</h2>
         <p>Here's what's available in the pharmacy today.</p>
       </div>
-      <div class="stats">
-        <div class="stat"><strong>14</strong><span>Products</span></div>
-        <div class="stat"><strong>8</strong><span>Medicines</span></div>
-        <div class="stat"><strong>6</strong><span>Cough syrups</span></div>
+      <div class="hero-stats">
+        <div class="stats-group">
+          <span class="stats-label">Store</span>
+          <div class="stats store-stats">
+            <div class="stat"><strong>14</strong><span>Products</span></div>
+            <div class="stat"><strong>8</strong><span>Medicines</span></div>
+            <div class="stat"><strong>6</strong><span>Cough syrups</span></div>
+          </div>
+        </div>
+        <div class="stats-group">
+          <span class="stats-label">Locations</span>
+          <div class="stats location-stats">
+            <a class="stat" href="country.html"><strong id="count-country">0</strong><span>Countries</span></a>
+            <a class="stat" href="state.html"><strong id="count-state">0</strong><span>States</span></a>
+            <a class="stat" href="district.html"><strong id="count-district">0</strong><span>Districts</span></a>
+            <a class="stat" href="city.html"><strong id="count-city">0</strong><span>Cities</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -146,27 +161,25 @@
       </article>
     </div>
 
-    <section class="dash-nav" id="dashboard-links">
-      <a class="dash-card" href="country.html">
-        <span class="dash-card-title">Country</span>
-        <span class="dash-card-text">Add, edit or delete countries</span>
-      </a>
-      <a class="dash-card" href="state.html">
-        <span class="dash-card-title">State</span>
-        <span class="dash-card-text">Add, edit or delete states</span>
-      </a>
-      <a class="dash-card" href="district.html">
-        <span class="dash-card-title">District</span>
-        <span class="dash-card-text">Add, edit or delete districts</span>
-      </a>
-      <a class="dash-card" href="city.html">
-        <span class="dash-card-title">City</span>
-        <span class="dash-card-text">Add, edit or delete cities</span>
-      </a>
-    </section>
 
   </main>
 
   <script src="shared.js"></script>
+  <script>
+    // Live counts for the location boxes at the top of the page.
+    (async function () {
+      const lists = { country: 'countries', state: 'states', district: 'districts', city: 'cities' };
+      for (const [key, api] of Object.entries(lists)) {
+        try {
+          const res = await fetch('/api/' + api, { credentials: 'same-origin' });
+          if (!res.ok) continue;
+          const items = await res.json();
+          document.getElementById('count-' + key).textContent = items.length;
+        } catch (err) {
+          // Leave the count at 0 if the list cannot be loaded.
+        }
+      }
+    })();
+  </script>
 </body>
 </html>

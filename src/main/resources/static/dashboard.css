@@ -42,3 +42,18 @@
 .dash-forms .records td.actions button { margin-right: 6px; }
 .dash-forms .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 0.9rem; }
 .dash-forms button:disabled { opacity: 0.5; cursor: not-allowed; }
+.dash-forms .search, .dash-forms #searchBox { width: 100%; box-sizing: border-box; }
+.dash-forms .no-match { font-size: 0.9rem; color: #64748b; margin: 10px 4px; }
+a.stat { text-decoration: none; color: inherit; transition: transform 0.15s; }
+a.stat:hover { transform: translateY(-3px); }
+
+/* Store page: the two rows of boxes in the top banner */
+.hero-stats { display: flex; flex-direction: column; gap: 14px; }
+.stats-group { display: flex; flex-direction: column; gap: 6px; }
+.stats-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.store-stats, .location-stats { display: grid; gap: 12px; }
+.store-stats { grid-template-columns: repeat(3, minmax(110px, 1fr)); }
+.location-stats { grid-template-columns: repeat(4, minmax(110px, 1fr)); }
+@media (max-width: 700px) {
+  .store-stats, .location-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

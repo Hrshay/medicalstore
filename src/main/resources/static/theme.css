@@ -1,0 +1,219 @@
+/* ==========================================================
+   Medical Store · professional theme
+   Loaded last on every page. Changes looks only: IDs, classes,
+   scripts and the login welcome animation are not touched.
+   ========================================================== */
+
+:root {
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: #ffffff;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Form fields ---------- */
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+input[readonly] { background: #f1f5f9; color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+button.primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 32%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+button.primary:hover {
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.links a,
+.back a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.links a:hover,
+.back a:hover { text-decoration: underline; }
+
+.msg:not(:empty) {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.msg.error:not(:empty) { background: #fef2f2; color: #b91c1c; }
+.msg.success:not(:empty) { background: #ecfdf5; color: #047857; }
+
+.voice-btn {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Register / forgot password header band ---------- */
+.band {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* ---------- Store header and footer (fixed bars) ---------- */
+body > .store-header {
+  background: linear-gradient(90deg, #0f766e 0%, #0d9488 45%, #4f46e5 100%);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+}
+
+.logout {
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+body .site-footer {
+  background: linear-gradient(90deg, #0f766e, #134e4a);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Store page sections and products ---------- */
+.hero {
+  background: linear-gradient(120deg, #4338ca 0%, #0d9488 100%);
+  border-radius: 26px;
+  box-shadow: var(--shadow-lg);
+}
+
+.product {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.14);
+}
+
+.section-title h2 { color: var(--ink); letter-spacing: -0.01em; }
+
+/* ---------- Dashboard form pages ---------- */
+.dash-forms form,
+.dash-forms .rows {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.dash-forms h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.dash-forms input,
+.dash-forms select {
+  border-radius: 12px;
+}
+
+.dash-forms button {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  border-radius: 12px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.dash-forms button:hover { transform: translateY(-1px); }
+
+.dash-forms button.secondary { background: linear-gradient(135deg, #64748b, #94a3b8); box-shadow: none; }
+.dash-forms button.danger { background: linear-gradient(135deg, #dc2626, #ef4444); box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25); }
+
+.dash-forms .records th {
+  background: #f8fafc;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.dash-forms .records td { color: var(--ink-soft); }
+
+.dash-back {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.dash-forms .status.ok { color: #047857; }
+.dash-forms .status.err { color: #b91c1c; }
