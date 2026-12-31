@@ -63,5 +63,6 @@ public class AppUser {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
     public Boolean getIsActive() { return isActive; }
+    public String getFullName() { return fullName; }
     public String getRole() { return role; }
 }

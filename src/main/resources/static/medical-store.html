@@ -31,18 +31,10 @@
   <main class="store">
     <section class="hero">
       <div>
-        <h2>Welcome back, adminadmin 👋</h2>
+        <h2 id="welcomeTitle">Welcome 👋</h2>
         <p>Here's what's available in the pharmacy today.</p>
       </div>
       <div class="hero-stats">
-        <div class="stats-group">
-          <span class="stats-label">Store</span>
-          <div class="stats store-stats">
-            <div class="stat"><strong>14</strong><span>Products</span></div>
-            <div class="stat"><strong>8</strong><span>Medicines</span></div>
-            <div class="stat"><strong>6</strong><span>Cough syrups</span></div>
-          </div>
-        </div>
         <div class="stats-group">
           <span class="stats-label">Locations</span>
           <div class="stats location-stats">
@@ -50,6 +42,17 @@
             <a class="stat" href="state.html"><strong id="count-state">0</strong><span>States</span></a>
             <a class="stat" href="district.html"><strong id="count-district">0</strong><span>Districts</span></a>
             <a class="stat" href="city.html"><strong id="count-city">0</strong><span>Cities</span></a>
+          </div>
+        </div>
+        <div class="stats-group">
+          <span class="stats-label">Company &amp; master data</span>
+          <div class="stats master-stats">
+            <a class="stat" href="companies.html"><strong id="count-company">0</strong><span>Companies</span></a>
+            <a class="stat" href="company-addresses.html"><strong id="count-companyAddress">0</strong><span>Addresses</span></a>
+            <a class="stat" href="bank-accounts.html"><strong id="count-bankAccount">0</strong><span>Bank accounts</span></a>
+            <a class="stat" href="manufacturers.html"><strong id="count-manufacturer">0</strong><span>Manufacturers</span></a>
+            <a class="stat" href="roles.html"><strong id="count-role">0</strong><span>Roles</span></a>
+            <a class="stat" href="enterprise-types.html"><strong id="count-enterpriseType">0</strong><span>Enterprise types</span></a>
           </div>
         </div>
       </div>
@@ -166,9 +169,13 @@
 
   <script src="shared.js"></script>
   <script>
-    // Live counts for the location boxes at the top of the page.
+    // Live counts and the logged-in name for the banner.
     (async function () {
-      const lists = { country: 'countries', state: 'states', district: 'districts', city: 'cities' };
+      const lists = {
+        country: 'countries', state: 'states', district: 'districts', city: 'cities',
+        company: 'companies', companyAddress: 'company-addresses', bankAccount: 'bank-accounts',
+        manufacturer: 'manufacturers', role: 'roles', enterpriseType: 'enterprise-types'
+      };
       for (const [key, api] of Object.entries(lists)) {
         try {
           const res = await fetch('/api/' + api, { credentials: 'same-origin' });
@@ -178,6 +185,15 @@
         } catch (err) {
           // Leave the count at 0 if the list cannot be loaded.
         }
+      }
+      try {
+        const res = await fetch('/api/me', { credentials: 'same-origin' });
+        if (res.ok) {
+          const me = await res.json();
+          document.getElementById('welcomeTitle').textContent = 'Welcome, ' + me.name + ' 👋';
+        }
+      } catch (err) {
+        // Keep the plain welcome if the name cannot be loaded.
       }
     })();
   </script>
